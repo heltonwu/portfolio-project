@@ -21,3 +21,17 @@ def calculate_mdd(returns):
     drawdown = (cumulative_returns / peak) - 1
     mdd = drawdown.min()
     return mdd
+
+
+def calculate_covariance(returns):
+    '''
+    Calculate the covariance matrix of asset returns
+    '''
+    return returns.cov()
+
+
+def calculate_correlation(returns):
+    '''
+    Calculate the correlation matrix of asset returns
+    '''
+    return returns.corr()

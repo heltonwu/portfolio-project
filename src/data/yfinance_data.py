@@ -1,14 +1,15 @@
 import yfinance as yf
+from datetime import timedelta
 
-def get_stock_history(tickers, start_date, end_date, interval):
+def get_stock_history(tickers, start_date, end_date):
     '''
     Download historical market data from Yahoo Finance
     '''
     data = yf.download(
         tickers=tickers,
         start=start_date,
-        end=end_date,
-        interval=interval,
+        end=end_date + timedelta(days=1),
+        interval='1d',
         auto_adjust=True
     )
     return data
